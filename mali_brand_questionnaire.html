@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MALI — שאלון תעודת זהות עסקית</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; direction: rtl; }
+    body { font-family: Arial, sans-serif; background: #f5f4fc; min-height: 100vh; padding: 1.5rem 1rem 3rem; }
+
+    :root {
+      --mali-purple: #3C3489;
+      --mali-purple-light: #EEEDFE;
+      --mali-purple-mid: #7F77DD;
+      --mali-pink: #D4537E;
+      --mali-pink-light: #FBEAF0;
+      --mali-pink-mid: #ED93B1;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .logo-bar {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;
+      padding-bottom: 1rem; border-bottom: 1px solid #e0ddf8;
+    }
+    .logo-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--mali-purple); display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 24px; height: 24px; fill: white; }
+    .logo-text { font-size: 20px; font-weight: bold; color: var(--mali-purple); }
+    .logo-sub { font-size: 12px; color: var(--mali-purple-mid); margin-top: 2px; }
+
+    .progress-label { font-size: 12px; color: var(--mali-purple-mid); margin-bottom: 6px; }
+    .progress-bar-wrap {
+      background: var(--mali-purple-light); border-radius: 999px; height: 6px; margin-bottom: 1.5rem; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--mali-purple), var(--mali-pink));
+      transition: width 0.4s ease;
+    }
+
+    .step { display: none; }
+    .step.active { display: block; }
+
+    .section-header {
+      background: var(--mali-purple); color: white;
+      border-radius: 10px 10px 0 0; padding: 14px 18px;
+    }
+    .section-header .section-num { font-size: 11px; opacity: 0.7; margin-bottom: 2px; }
+    .section-header .section-title { font-size: 16px; font-weight: bold; }
+    .section-header .section-desc { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+
+    .section-body {
+      border: 1.5px solid var(--mali-purple); border-top: none;
+      border-radius: 0 0 10px 10px; padding: 18px; margin-bottom: 1.25rem;
+      background: white;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 13px; font-weight: bold; color: var(--mali-purple); margin-bottom: 5px; }
+    .field .hint { font-size: 11px; color: #888; margin-bottom: 5px; }
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%; padding: 9px 12px; font-size: 13px;
+      border: 1px solid #c8c4f0; border-radius: 7px;
+      background: var(--mali-purple-light); color: #222;
+      outline: none; font-family: inherit; resize: vertical; transition: border 0.2s;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--mali-purple); background: white; }
+    .field textarea { min-height: 72px; }
+
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-btn {
+      padding: 5px 14px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      border: 1.5px solid var(--mali-purple-mid); background: white; color: var(--mali-purple);
+      transition: all 0.15s; font-family: inherit;
+    }
+    .tag-btn.selected { background: var(--mali-purple); color: white; border-color: var(--mali-purple); }
+
+    .nav-btns { display: flex; gap: 10px; justify-content: space-between; margin-top: 0.5rem; }
+    .btn-next, .btn-back, .btn-finish {
+      padding: 11px 24px; border-radius: 8px; font-size: 14px; font-weight: bold;
+      cursor: pointer; border: none; transition: all 0.15s; font-family: inherit;
+    }
+    .btn-next { background: var(--mali-purple); color: white; flex: 1; }
+    .btn-next:hover { background: #534AB7; }
+    .btn-back {
+      background: var(--mali-purple-light); color: var(--mali-purple);
+      border: 1.5px solid var(--mali-purple-mid);
+    }
+    .btn-back:hover { background: #e0ddf8; }
+
+    .done-header { text-align: center; padding: 1rem 0 0.75rem; }
+    .done-icon { font-size: 40px; margin-bottom: 8px; }
+    .done-title { font-size: 20px; font-weight: bold; color: var(--mali-purple); margin-bottom: 4px; }
+    .done-sub { font-size: 13px; color: #888; margin-bottom: 1rem; }
+
+    .summary-box {
+      background: var(--mali-purple-light); border-radius: 10px;
+      border: 1.5px solid var(--mali-purple);
+      padding: 18px; margin-bottom: 14px;
+      font-size: 13px; color: #222;
+      white-space: pre-wrap; line-height: 1.9;
+    }
+    .copy-btn {
+      width: 100%; padding: 13px; border-radius: 8px; font-size: 14px; font-weight: bold;
+      cursor: pointer; border: none; margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--mali-purple), var(--mali-pink));
+      color: white; transition: opacity 0.15s; font-family: inherit;
+    }
+    .copy-btn:hover { opacity: 0.88; }
+    .copy-btn.copied { background: #1D9E75; }
+
+    .back-edit-btn {
+      width: 100%; padding: 11px; border-radius: 8px; font-size: 13px;
+      background: var(--mali-purple-light); color: var(--mali-purple);
+      border: 1.5px solid var(--mali-purple-mid); cursor: pointer;
+      font-family: inherit; margin-top: 8px;
+    }
+    .back-edit-btn:hover { background: #e0ddf8; }
+
+    .tip-box {
+      background: var(--mali-pink-light); border-radius: 8px;
+      border: 1px solid var(--mali-pink-mid);
+      padding: 12px 16px; font-size: 12px; color: #4B1528;
+      margin-top: 12px; line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-bar">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">MALI Media &amp; Digital</div>
+      <div class="logo-sub">שאלון תעודת זהות עסקית</div>
+    </div>
+  </div>
+
+  <div class="progress-label" id="prog-label">שלב 1 מתוך 5</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:20%"></div></div>
+
+  <!-- STEP 1 -->
+  <div class="step active" id="step-1">
+    <div class="section-header">
+      <div class="section-num">חלק 1 מתוך 5</div>
+      <div class="section-title">ליבת העסק — מי אני ומה התכל'ס</div>
+      <div class="section-desc">כאן המערכת מבינה את המהות שלך</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>הטייטל המקצועי שלי</label>
+        <div class="hint">לדוגמה: יועץ משכנתאות, מעצבת פנים, מאמנת אישית</div>
+        <input type="text" id="f-title" placeholder="הטייטל שלך..." />
+      </div>
+      <div class="field">
+        <label>ההבטחה השיווקית (Value Proposition)</label>
+        <div class="hint">מהי התוצאה הסופית שהלקוחות מקבלים ממך?</div>
+        <textarea id="f-vp" placeholder="אני עוזר/ת ל..."></textarea>
+      </div>
+      <div class="field">
+        <label>הייחודיות שלי (USP)</label>
+        <div class="hint">מה מבדל אותך מהמתחרים? שיטת עבודה, ניסיון, מהירות, ליווי...</div>
+        <textarea id="f-usp" placeholder="מה שמייחד אותי הוא..."></textarea>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-next" onclick="goStep(2)">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="step-2">
+    <div class="section-header">
+      <div class="section-num">חלק 2 מתוך 5</div>
+      <div class="section-title">קהל היעד — למי אנחנו מוכרים</div>
+      <div class="section-desc">מי שכותב לכולם לא מוכר לאף אחד</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>הגדרת הקהל</label>
+        <div class="hint">גיל, מגדר, אזור מגורים, סטטוס תעסוקתי או משפחתי</div>
+        <textarea id="f-audience" placeholder="הקהל שלי הוא..."></textarea>
+      </div>
+      <div class="field">
+        <label>הכאב המרכזי</label>
+        <div class="hint">מה מדיר שינה מעיני הלקוחות? מה מתסכל אותם?</div>
+        <textarea id="f-pain" placeholder="הלקוחות שלי מתמודדים עם..."></textarea>
+      </div>
+      <div class="field">
+        <label>החלום / התשוקה</label>
+        <div class="hint">מה הלקוח באמת רוצה להשיג דרך השירות שלך?</div>
+        <textarea id="f-dream" placeholder="הלקוחות שלי חולמים על..."></textarea>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(1)">→ חזרה</button>
+      <button class="btn-next" onclick="goStep(3)">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" id="step-3">
+    <div class="section-header">
+      <div class="section-num">חלק 3 מתוך 5</div>
+      <div class="section-title">סל שירותים ומוצרים — מה על המדף</div>
+      <div class="section-desc">כדי שה-AI ידע להניע לפעולה, הוא חייב להכיר את המוצרים</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>שירותי דגל (פרימיום)</label>
+        <div class="hint">שירותי הליבה היקרים והמרכזיים שלך</div>
+        <textarea id="f-premium" placeholder="שירות מרכזי: ..."></textarea>
+      </div>
+      <div class="field">
+        <label>מוצרי כניסה / מוצרים דיגיטליים</label>
+        <div class="hint">סדנה, קורס, פגישת ייעוץ ממוקדת, מוצר דיגיטלי...</div>
+        <textarea id="f-entry" placeholder="מוצרי כניסה: ..."></textarea>
+      </div>
+      <div class="field">
+        <label>מיצוב המותג — טווח מחירים</label>
+        <div class="hint">שירות נגיש לכל כיס / בינוני / פרימיום יוקרתי?</div>
+        <div class="tag-group" id="pricing-tags">
+          <button class="tag-btn" onclick="selectTag('pricing-tags',this,'נגיש לכל כיס')">נגיש לכל כיס</button>
+          <button class="tag-btn" onclick="selectTag('pricing-tags',this,'מחיר בינוני')">מחיר בינוני</button>
+          <button class="tag-btn" onclick="selectTag('pricing-tags',this,'פרימיום')">פרימיום</button>
+          <button class="tag-btn" onclick="selectTag('pricing-tags',this,'High Ticket')">High Ticket</button>
+        </div>
+        <input type="text" id="f-pricing" placeholder="פרט נוסף על המחיר..." style="margin-top:8px" />
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(2)">→ חזרה</button>
+      <button class="btn-next" onclick="goStep(4)">הבא ←</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step" id="step-4">
+    <div class="section-header">
+      <div class="section-num">חלק 4 מתוך 5</div>
+      <div class="section-title">שפה, טון וסטייל — איך אנחנו נשמעים</div>
+      <div class="section-desc">כאן טמון הסוד לתוכן שלא נשמע כמו רובוט</div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>סגנון הכתיבה שלי</label>
+        <div class="hint">בחר/י את כל הסגנונות שמאפיינים אותך</div>
+        <div class="tag-group" id="style-tags">
+          <button class="tag-btn" onclick="selectTag('style-tags',this,'ישיר ובגובה העיניים',true)">ישיר ובגובה העיניים</button>
+          <button class="tag-btn" onclick="selectTag('style-tags',this,'מצחיק וקליל',true)">מצחיק וקליל</button>
+          <button class="tag-btn" onclick="selectTag('style-tags',this,'סמכותי וחותך',true)">סמכותי וחותך</button>
+          <button class="tag-btn" onclick="selectTag('style-tags',this,'רשמי ומכופתר',true)">רשמי ומכופתר</button>
+          <button class="tag-btn" onclick="selectTag('style-tags',this,'מעורר השראה',true)">מעורר השראה</button>
+          <button class="tag-btn" onclick="selectTag('style-tags',this,'אמוציונלי וסיפורי',true)">אמוציונלי וסיפורי</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>מילים וביטויים שאני מרבה להשתמש בהם</label>
+        <textarea id="f-words" placeholder="למשל: תכל'ס, בשורה התחתונה, בוא נדייק..."></textarea>
+      </div>
+      <div class="field">
+        <label>מילים שאני לעולם לא אגיד (קלישאות — לא)</label>
+        <div class="hint">לדוגמה: לא להשתמש ב"היכנסו למסע משנה חיים"</div>
+        <textarea id="f-nowords" placeholder="אני לעולם לא אשתמש ב..."></textarea>
+      </div>
+      <div class="field">
+        <label>פורמט התוכן העיקרי שלי</label>
+        <div class="tag-group" id="format-tags">
+          <button class="tag-btn" onclick="selectTag('format-tags',this,'רילס קצרים',true)">רילס קצרים</button>
+          <button class="tag-btn" onclick="selectTag('format-tags',this,'פוסטים ארוכים',true)">פוסטים ארוכים</button>
+          <button class="tag-btn" onclick="selectTag('format-tags',this,'קרוסלות',true)">קרוסלות</button>
+          <button class="tag-btn" onclick="selectTag('format-tags',this,'סטוריז',true)">סטוריז</button>
+          <button class="tag-btn" onclick="selectTag('format-tags',this,'ניוזלטר',true)">ניוזלטר</button>
+          <button class="tag-btn" onclick="selectTag('format-tags',this,'פודקאסט',true)">פודקאסט</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-back" onclick="goStep(3)">→ חזרה</button>
+      <button class="btn-next" onclick="goStep(5)">צור סיכום ←</button>
+    </div>
+  </div>
+
+  <!-- STEP 5 - SUMMARY -->
+  <div class="step" id="step-5">
+    <div class="done-header">
+      <div class="done-icon">✅</div>
+      <div class="done-title">תעודת הזהות העסקית שלך מוכנה!</div>
+      <div class="done-sub">העתיקו את הסיכום והדביקו בכל כלי AI לפני כל בקשה</div>
+    </div>
+    <div class="summary-box" id="summary-output">טוען סיכום...</div>
+    <button class="copy-btn" id="copy-btn" onclick="copyText()">העתק לזיכרון ← Copy</button>
+    <button class="back-edit-btn" onclick="goStep(4)">→ חזרה לעריכה</button>
+    <div class="tip-box">
+      <strong>טיפ מקצועי:</strong> שמרו את הסיכום בפתקים בנייד או בקובץ נגיש. בכל פעם שפותחים חלון חדש עם כלי AI — הדביקו קודם כל את תעודת הזהות הזו, ורק אחר כך תבקשו את המשימה.
+    </div>
+  </div>
+</div>
+
+<script>
+  var selectedTags = { 'pricing-tags': [], 'style-tags': [], 'format-tags': [] };
+
+  function selectTag(groupId, btn, val, multi) {
+    if (multi) {
+      if (btn.classList.contains('selected')) {
+        btn.classList.remove('selected');
+        selectedTags[groupId] = selectedTags[groupId].filter(function(v){ return v !== val; });
+      } else {
+        btn.classList.add('selected');
+        selectedTags[groupId].push(val);
+      }
+    } else {
+      var btns = document.getElementById(groupId).querySelectorAll('.tag-btn');
+      btns.forEach(function(b){ b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      selectedTags[groupId] = [val];
+    }
+  }
+
+  function goStep(n) {
+    for (var i = 1; i <= 5; i++) {
+      var el = document.getElementById('step-' + i);
+      if (el) el.classList.remove('active');
+    }
+    var target = document.getElementById('step-' + n);
+    if (target) target.classList.add('active');
+    document.getElementById('prog-label').textContent = 'שלב ' + n + ' מתוך 5';
+    document.getElementById('prog-bar').style.width = (n * 20) + '%';
+    if (n === 5) buildSummary();
+    window.scrollTo(0, 0);
+  }
+
+  function g(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function buildSummary() {
+    var t = g('f-title');
+    var vp = g('f-vp');
+    var usp = g('f-usp');
+    var audience = g('f-audience');
+    var pain = g('f-pain');
+    var dream = g('f-dream');
+    var premium = g('f-premium');
+    var entry = g('f-entry');
+    var pricing = (selectedTags['pricing-tags'].join(', ') + (g('f-pricing') ? ' — ' + g('f-pricing') : '')).trim();
+    var style = selectedTags['style-tags'].join(', ');
+    var words = g('f-words');
+    var nowords = g('f-nowords');
+    var formats = selectedTags['format-tags'].join(', ');
+
+    var lines = [];
+    lines.push('=== פרופיל המותג שלי — תעודת זהות עסקית ===');
+    lines.push('');
+    lines.push('📌 ליבת העסק');
+    if (t) lines.push('הטייטל: ' + t);
+    if (vp) lines.push('הבטחה שיווקית: ' + vp);
+    if (usp) lines.push('ייחודיות (USP): ' + usp);
+    lines.push('');
+    lines.push('🎯 קהל היעד');
+    if (audience) lines.push('הגדרת קהל: ' + audience);
+    if (pain) lines.push('הכאב המרכזי: ' + pain);
+    if (dream) lines.push('החלום / התשוקה: ' + dream);
+    lines.push('');
+    lines.push('🛍️ סל שירותים');
+    if (premium) lines.push('שירותי דגל: ' + premium);
+    if (entry) lines.push('מוצרי כניסה: ' + entry);
+    if (pricing) lines.push('מיצוב מחיר: ' + pricing);
+    lines.push('');
+    lines.push('🗣️ טון ושפה');
+    if (style) lines.push('סגנון כתיבה: ' + style);
+    if (words) lines.push('מילים שאני משתמש/ת בהן: ' + words);
+    if (nowords) lines.push('מילים שאני לעולם לא אגיד: ' + nowords);
+    if (formats) lines.push('פורמטים עיקריים: ' + formats);
+    lines.push('');
+    lines.push('---');
+    lines.push('פקודת הפעלה:');
+    lines.push('זהו פרופיל המותג שלי. מעתה והלאה, בכל פעם שאבקש ממך לכתוב עבורי תוכן, תסריט, פוסט, קרוסלה או אסטרטגיה שיווקית — עליך להתבסס אך ורק על הנתונים האלו, לשמור במדויק על טון הדיבור שהגדרתי, ולפנות ישירות לכאבים של קהל היעד שלי. האם הבנת?');
+
+    document.getElementById('summary-output').textContent = lines.join('\n');
+  }
+
+  function copyText() {
+    var text = document.getElementById('summary-output').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function() {
+        var btn = document.getElementById('copy-btn');
+        btn.textContent = '✓ הועתק בהצלחה!';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = 'העתק לזיכרון ← Copy'; btn.classList.remove('copied'); }, 2500);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+      var btn = document.getElementById('copy-btn');
+      btn.textContent = '✓ הועתק!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'העתק לזיכרון ← Copy'; btn.classList.remove('copied'); }, 2500);
+    }
+  }
+</script>
+</body>
+</html>
