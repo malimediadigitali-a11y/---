@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מתנה לחג | הדרומיות מתחברות</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #3B2166;
+    --magenta: #E0177A;
+    --magenta-light: #f04fa0;
+    --gray-light: #f5f4f7;
+    --white: #ffffff;
+    --text-dark: #1a1020;
+    --text-mid: #5a4870;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--gray-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCREEN SYSTEM ===== */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.7s ease forwards;
+  }
+  .screen.active { display: flex; flex-direction: column; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== HEADER BAR ===== */
+  .topbar {
+    background: var(--purple);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar-brand {
+    font-family: 'Frank Ruhl Libre', serif;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .topbar-brand span {
+    color: var(--magenta-light);
+    font-style: italic;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    font-size: 15px;
+  }
+
+  /* ===== WELCOME SCREEN ===== */
+  #screen-welcome {
+    background: var(--white);
+  }
+
+  .welcome-hero {
+    background: linear-gradient(160deg, var(--purple) 0%, #5a2d82 60%, var(--magenta) 100%);
+    padding: 56px 28px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .welcome-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .gift-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 20px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .welcome-hero h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    color: white;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+  .welcome-hero h1 span {
+    color: var(--magenta-light);
+  }
+
+  .welcome-hero .subtitle {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+
+  .welcome-body {
+    padding: 36px 24px;
+    flex: 1;
+  }
+
+  .letter-card {
+    background: var(--gray-light);
+    border-right: 4px solid var(--magenta);
+    border-radius: 12px;
+    padding: 24px 22px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .letter-card .quote-mark {
+    font-size: 64px;
+    color: var(--magenta);
+    opacity: 0.15;
+    font-family: Georgia, serif;
+    position: absolute;
+    top: -8px;
+    left: 16px;
+    line-height: 1;
+  }
+  .letter-card p {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--text-dark);
+    font-weight: 400;
+  }
+  .letter-card .signature {
+    margin-top: 18px;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 700;
+    color: var(--purple);
+    font-size: 17px;
+  }
+  .letter-card .signature span {
+    color: var(--magenta);
+    display: block;
+    font-size: 13px;
+    font-weight: 300;
+    font-family: 'Heebo', sans-serif;
+    margin-top: 2px;
+  }
+
+  .what-inside {
+    margin-bottom: 32px;
+  }
+  .what-inside h3 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 16px;
+  }
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .benefit-dot {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--purple), var(--magenta));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .benefit-text {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-mid);
+  }
+  .benefit-text strong {
+    color: var(--text-dark);
+    display: block;
+    font-size: 15px;
+    margin-bottom: 1px;
+  }
+
+  .cta-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--magenta), #c0125e);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 24px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 8px 24px rgba(224, 23, 122, 0.35);
+    letter-spacing: 0.5px;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(224, 23, 122, 0.45);
+  }
+  .cta-btn:active { transform: translateY(0); }
+
+  /* ===== FORM SCREEN ===== */
+  #screen-form {
+    background: var(--white);
+  }
+
+  .form-hero {
+    background: var(--purple);
+    padding: 32px 24px 28px;
+    text-align: center;
+  }
+  .form-hero h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    color: white;
+    font-size: 26px;
+    font-weight: 900;
+  }
+  .form-hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 13.5px;
+    margin-top: 6px;
+  }
+
+  .progress-bar {
+    background: rgba(255,255,255,0.15);
+    height: 3px;
+    border-radius: 2px;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--magenta-light);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .form-body {
+    padding: 28px 22px;
+    flex: 1;
+  }
+
+  .step { display: none; }
+  .step.active { display: block; animation: fadeIn 0.4s ease; }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--magenta);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--purple);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .step .step-desc {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .field-group {
+    margin-bottom: 20px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+  }
+  .field-group input,
+  .field-group textarea,
+  .field-group select {
+    width: 100%;
+    border: 1.5px solid #e0d8ec;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: var(--gray-light);
+    outline: none;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+  .field-group input:focus,
+  .field-group textarea:focus,
+  .field-group select:focus {
+    border-color: var(--magenta);
+    background: white;
+  }
+  .field-group textarea {
+    resize: none;
+    min-height: 90px;
+    line-height: 1.6;
+  }
+
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tag {
+    border: 1.5px solid #d4c8e8;
+    border-radius: 50px;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-mid);
+    transition: all 0.2s;
+    background: var(--gray-light);
+    font-family: 'Heebo', sans-serif;
+  }
+  .tag.selected {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+    font-weight: 600;
+  }
+  .tag:hover:not(.selected) {
+    border-color: var(--magenta);
+    color: var(--magenta);
+  }
+
+  .nav-btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn-next {
+    flex: 1;
+    background: linear-gradient(135deg, var(--magenta), #c0125e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 18px rgba(224, 23, 122, 0.3);
+  }
+  .btn-next:hover { transform: translateY(-2px); }
+  .btn-back {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1.5px solid #d4c8e8;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--purple); color: var(--purple); }
+
+  /* ===== LOADING SCREEN ===== */
+  #screen-loading {
+    background: linear-gradient(160deg, var(--purple), #5a2d82, var(--magenta));
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .loading-animation {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 32px;
+  }
+  .loading-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: rgba(255,255,255,0.9);
+    animation: spin 1.2s linear infinite;
+  }
+  .loading-ring:nth-child(2) {
+    inset: 12px;
+    border-top-color: var(--magenta-light);
+    animation-duration: 0.8s;
+    animation-direction: reverse;
+  }
+  .loading-ring:nth-child(3) {
+    inset: 24px;
+    border-top-color: rgba(255,255,255,0.5);
+    animation-duration: 1.6s;
+  }
+  .loading-star {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  #screen-loading h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    color: white;
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+  #screen-loading p {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .loading-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .loading-dot {
+    width: 8px; height: 8px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: dotPulse 1.4s ease-in-out infinite;
+  }
+  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotPulse {
+    0%,80%,100% { transform: scale(0.7); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== RESULT SCREEN ===== */
+  #screen-result {
+    background: var(--gray-light);
+  }
+
+  .result-hero {
+    background: linear-gradient(160deg, var(--purple), var(--magenta));
+    padding: 40px 24px 36px;
+    text-align: center;
+  }
+  .result-hero .checkmark {
+    width: 64px; height: 64px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 18px;
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .result-hero h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .result-hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+  }
+
+  .result-body {
+    padding: 24px 18px;
+  }
+
+  .result-section {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 16px rgba(59, 33, 102, 0.07);
+  }
+  .result-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .result-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--purple), var(--magenta));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .result-section-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--purple);
+  }
+
+  .result-content {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text-dark);
+    white-space: pre-line;
+  }
+
+  .result-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .result-tag {
+    background: var(--gray-light);
+    border: 1px solid #e0d8ec;
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 13.5px;
+    color: var(--text-mid);
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1.5px solid #e0d8ec;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    color: var(--text-mid);
+    cursor: pointer;
+    margin-top: 14px;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover {
+    border-color: var(--magenta);
+    color: var(--magenta);
+  }
+  .copy-btn.copied {
+    border-color: #22c55e;
+    color: #22c55e;
+  }
+
+  .loading-text-rotate {
+    animation: textFade 0.5s ease;
+  }
+  @keyframes textFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .error-msg {
+    background: #fff0f6;
+    border: 1px solid #ffc0d9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #a01050;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .footer-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #b0a0c0;
+  }
+  .footer-note strong {
+    color: var(--magenta);
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, #f0ebf8 25%, #e8e0f5 50%, #f0ebf8 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+    height: 16px;
+    margin-bottom: 10px;
+  }
+  @keyframes shimmer {
+    to { background-position: -200% 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SCREEN 1: WELCOME ===== -->
+<div id="screen-welcome" class="screen active">
+  <div class="topbar">
+    <div class="topbar-brand">MALI ABITBUL &nbsp;<span>Present</span></div>
+  </div>
+
+  <div class="welcome-hero">
+    <span class="gift-icon">🎁</span>
+    <h1>חג שמח,<br><span>דרומיות שלי</span> 💗</h1>
+    <p class="subtitle">מתנה דיגיטלית אישית ממני אליך</p>
+  </div>
+
+  <div class="welcome-body">
+    <div class="letter-card">
+      <div class="quote-mark">"</div>
+      <p>
+        <strong>לפסח הזה, בחרתי להביא לכן מתנה שתהיה שלכן לנצח.</strong><br>
+        לא פגישה, לא זום, לא תוכן שנעלם — אלא כלי אישי שנוצר רק עבורכן.
+        <br><br>
+        אתן הייתן בכנס, הצטרפתן לקהילה — ואפילו כשהמלחמה עצרה הכל,
+        <strong>אתן כאן. ואני רואה אתכן.</strong>
+        <br><br>
+        מלאו חמש שאלות קצרות ותקבלו <strong>ערכה דיגיטלית מותאמת אישית</strong> לנוכחות שלכן ברשת — כלים מוכנים לשימוש מיידי.
+        <br><br>
+        <strong>חג כשר ושמח 🌸</strong>
+      </p>
+      <div class="signature">
+        מלי אביטבול
+        <span>מייסדת הדרומיות מתחברות · הלב של העסקים בדרום</span>
+      </div>
+    </div>
+
+    <div class="what-inside">
+      <h3>✨ מה תקבלי בערכה שלך?</h3>
+      <div class="benefit-item">
+        <div class="benefit-dot">🪄</div>
+        <div class="benefit-text">
+          <strong>פרומפטים לתמונות תדמית</strong>
+          מותאמים לעסק ולאישיות שלך ליצירת תמונות ב-AI
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot">📝</div>
+        <div class="benefit-text">
+          <strong>3 כותרות לפרופיל האינסטגרם</strong>
+          שיגרמו לאנשים לעצור ולעקוב
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot">💬</div>
+        <div class="benefit-text">
+          <strong>Bio מוכן להעתקה</strong>
+          שמספר מי את בדיוק 150 תווים
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-dot">🚀</div>
+        <div class="benefit-text">
+          <strong>רעיון לפוסט ראשון</strong>
+          שמציג אותך ומושך לקוחות מהיום הראשון
+        </div>
+      </div>
+    </div>
+
+    <button class="cta-btn" onclick="goToForm()">אני רוצה את הערכה שלי ←</button>
+
+    <div class="footer-note">
+      מתנה מ<strong>הדרומיות מתחברות</strong> · השראה. צמיחה. הצלחה.
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2: FORM ===== -->
+<div id="screen-form" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">MALI ABITBUL &nbsp;<span>Present</span></div>
+  </div>
+
+  <div class="form-hero">
+    <h2>ספרי לי עליך קצת 💜</h2>
+    <p>5 שאלות קצרות · תוצאה אישית לגמרי</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="form-body">
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step-1">
+      <div class="step-label">שאלה 1 מתוך 5</div>
+      <h3>מה שמך ומה העסק שלך?</h3>
+      <p class="step-desc">ספרי בקצרה — שם + במה את עוסקת</p>
+      <div class="field-group">
+        <label>שמך</label>
+        <input type="text" id="f-name" placeholder="למשל: רחל כהן" />
+      </div>
+      <div class="field-group">
+        <label>מה את עושה? (תיאור קצר של העסק)</label>
+        <textarea id="f-business" placeholder="למשל: מאמנת כושר שמתמחה בנשים אחרי לידה, ומלווה אותן להחזיר את הגוף והביטחון"></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-next" onclick="nextStep(1)">הבא ←</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step-2">
+      <div class="step-label">שאלה 2 מתוך 5</div>
+      <h3>מי הלקוחה האידיאלית שלך?</h3>
+      <p class="step-desc">תארי את האישה שהכי מתאימה לעבוד איתך</p>
+      <div class="field-group">
+        <textarea id="f-client" placeholder="למשל: אמא צעירה בין 30-45, עובדת בבית, מרגישה שאיבדה את עצמה אחרי הלידה ורוצה לחזור להרגיש בנוח בגוף שלה"></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="prevStep(2)">→ חזרה</button>
+        <button class="btn-next" onclick="nextStep(2)">הבא ←</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step-3">
+      <div class="step-label">שאלה 3 מתוך 5</div>
+      <h3>איך את מרגישה שרוצה להיראות ברשת?</h3>
+      <p class="step-desc">בחרי כמה שמדברים אלייך (אפשר לבחור כמה)</p>
+      <div class="tags-container" id="vibe-tags">
+        <div class="tag" onclick="toggleTag(this)">מקצועית ורצינית</div>
+        <div class="tag" onclick="toggleTag(this)">חמה ואנושית</div>
+        <div class="tag" onclick="toggleTag(this)">מעוררת השראה</div>
+        <div class="tag" onclick="toggleTag(this)">שובבה ועליזה</div>
+        <div class="tag" onclick="toggleTag(this)">מינימליסטית ונקייה</div>
+        <div class="tag" onclick="toggleTag(this)">בוטה ואמיצה</div>
+        <div class="tag" onclick="toggleTag(this)">רוחנית ועמוקה</div>
+        <div class="tag" onclick="toggleTag(this)">ישירה ועניינית</div>
+      </div>
+      <div class="nav-btns" style="margin-top: 28px">
+        <button class="btn-back" onclick="prevStep(3)">→ חזרה</button>
+        <button class="btn-next" onclick="nextStep(3)">הבא ←</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" id="step-4">
+      <div class="step-label">שאלה 4 מתוך 5</div>
+      <h3>מה הכי קשה לך ברשתות?</h3>
+      <p class="step-desc">בחרי את מה שהכי מתאר אותך</p>
+      <div class="tags-container" id="challenge-tags">
+        <div class="tag" onclick="toggleTag(this)">לא יודעת מה לכתוב</div>
+        <div class="tag" onclick="toggleTag(this)">לא עקבית בפרסום</div>
+        <div class="tag" onclick="toggleTag(this)">לא בטוחה בצילום</div>
+        <div class="tag" onclick="toggleTag(this)">ממש לא ברורה למה לא מגיעים לקוחות</div>
+        <div class="tag" onclick="toggleTag(this)">פרופיל לא מסודר</div>
+        <div class="tag" onclick="toggleTag(this)">מרגישה שאני עובדת קשה ולא רואים אותי</div>
+      </div>
+      <div class="nav-btns" style="margin-top: 28px">
+        <button class="btn-back" onclick="prevStep(4)">→ חזרה</button>
+        <button class="btn-next" onclick="nextStep(4)">הבא ←</button>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step" id="step-5">
+      <div class="step-label">שאלה 5 מתוך 5 — כמעט שם! 🎉</div>
+      <h3>מה החלום שלך לעסק?</h3>
+      <p class="step-desc">משפט אחד, מהלב. אין תשובה נכונה או לא נכונה.</p>
+      <div class="field-group">
+        <textarea id="f-dream" placeholder="למשל: להגיע לעצמאות כלכלית אמיתית ולעבוד רק עם לקוחות שאני אוהבת, מהבית, בזמן שלי"></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="prevStep(5)">→ חזרה</button>
+        <button class="btn-next" onclick="generateKit()" style="background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 6px 18px rgba(34,197,94,0.35)">✨ תני לי את הערכה!</button>
+      </div>
+      <div class="error-msg" id="errorMsg">נא למלא את כל השדות כדי לקבל את הערכה 💜</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SCREEN 3: LOADING ===== -->
+<div id="screen-loading" class="screen">
+  <div class="loading-animation">
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+    <div class="loading-star">✨</div>
+  </div>
+  <h2>יוצרת את הערכה שלך...</h2>
+  <p id="loading-msg">מנתחת את הצרכים שלך ומתאימה כלים אישיים 💜</p>
+  <div class="loading-dots">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 4: RESULT ===== -->
+<div id="screen-result" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">MALI ABITBUL &nbsp;<span>Present</span></div>
+  </div>
+
+  <div class="result-hero">
+    <div class="checkmark">🎁</div>
+    <h2 id="result-greeting">הערכה שלך מוכנה!</h2>
+    <p>שמרי את הדף הזה — הוא שלך לנצח 💜</p>
+  </div>
+
+  <div class="result-body" id="result-body">
+    <!-- filled dynamically -->
+  </div>
+
+  <div class="footer-note">
+    נוצר עם 💜 על ידי <strong>מלי אביטבול</strong> | הדרומיות מתחברות
+  </div>
+</div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 5;
+  let formData = {};
+
+  function goToForm() {
+    showScreen('screen-form');
+    updateProgress(1);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function updateProgress(step) {
+    const pct = ((step - 1) / totalSteps) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function toggleTag(el) {
+    el.classList.toggle('selected');
+  }
+
+  function getSelectedTags(containerId) {
+    return Array.from(document.querySelectorAll(`#${containerId} .tag.selected`))
+      .map(t => t.textContent);
+  }
+
+  function nextStep(step) {
+    // Validate
+    if (step === 1) {
+      if (!document.getElementById('f-name').value.trim() ||
+          !document.getElementById('f-business').value.trim()) {
+        alert('אנא מלאי את שמך ואת תיאור העסק 💜');
+        return;
+      }
+      formData.name = document.getElementById('f-name').value.trim();
+      formData.business = document.getElementById('f-business').value.trim();
+    }
+    if (step === 2) {
+      if (!document.getElementById('f-client').value.trim()) {
+        alert('ספרי לי קצת על הלקוחה שלך 💜');
+        return;
+      }
+      formData.client = document.getElementById('f-client').value.trim();
+    }
+    if (step === 3) {
+      formData.vibes = getSelectedTags('vibe-tags');
+    }
+    if (step === 4) {
+      formData.challenges = getSelectedTags('challenge-tags');
+    }
+
+    currentStep = step + 1;
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(`step-${currentStep}`).classList.add('active');
+    updateProgress(currentStep);
+    window.scrollTo(0, 0);
+  }
+
+  function prevStep(step) {
+    currentStep = step - 1;
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(`step-${currentStep}`).classList.add('active');
+    updateProgress(currentStep);
+    window.scrollTo(0, 0);
+  }
+
+  const loadingMessages = [
+    'מנתחת את הצרכים שלך ומתאימה כלים אישיים 💜',
+    'יוצרת פרומפטים לתמונות תדמית מותאמות לך...',
+    'מנסחת כותרות לפרופיל שלך ברשת...',
+    'בונה את ה-bio המושלם שלך...',
+    'כמעט מוכן! עוד שניה...',
+  ];
+
+  async function generateKit() {
+    const dream = document.getElementById('f-dream').value.trim();
+    if (!dream) {
+      document.getElementById('errorMsg').style.display = 'block';
+      return;
+    }
+    formData.dream = dream;
+
+    showScreen('screen-loading');
+
+    // Rotate loading messages
+    let msgIndex = 0;
+    const msgEl = document.getElementById('loading-msg');
+    const msgInterval = setInterval(() => {
+      msgIndex = (msgIndex + 1) % loadingMessages.length;
+      msgEl.classList.remove('loading-text-rotate');
+      void msgEl.offsetWidth;
+      msgEl.classList.add('loading-text-rotate');
+      msgEl.textContent = loadingMessages[msgIndex];
+    }, 2200);
+
+    const prompt = buildPrompt(formData);
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: `אתה עוזר שיווקי בעברית. תמיד תחזיר JSON תקין בלבד, ללא הסברים, ללא backticks, ללא כלום אחר — רק JSON.
+החזר את המבנה הבא בדיוק:
+{
+  "greeting": "פנייה אישית קצרה וחמה בעברית לאישה לפי שמה",
+  "prompts": [
+    "פרומפט 1 לתמונת תדמית מפורט באנגלית",
+    "פרומפט 2 לתמונת תדמית מפורט באנגלית",
+    "פרומפט 3 לתמונת תדמית מפורט באנגלית"
+  ],
+  "headlines": [
+    "כותרת 1 לפרופיל אינסטגרם בעברית",
+    "כותרת 2 לפרופיל אינסטגרם בעברית",
+    "כותרת 3 לפרופיל אינסטגרם בעברית"
+  ],
+  "bio": "ביו לאינסטגרם בעברית. חובה: שורה 1 = מה את עושה + למי (מקסימום 6 מילים). שורה 2 = התוצאה שהלקוחה מקבלת (מקסימום 6 מילים). שורה 3 = קריאה לפעולה קצרה. רק 3 שורות, רק מידע רלוונטי לעסק, ללא מילים מיותרות.",
+  "first_post": "רעיון לפוסט ראשון בעברית — כולל כותרת ותיאור קצר של התוכן"
+}`,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      clearInterval(msgInterval);
+      const data = await response.json();
+      const text = data.content.find(b => b.type === 'text')?.text || '';
+
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch {
+        const match = text.match(/\{[\s\S]*\}/);
+        result = match ? JSON.parse(match[0]) : null;
+      }
+
+      if (!result) throw new Error('parse error');
+
+      renderResult(result);
+    } catch (err) {
+      clearInterval(msgInterval);
+      // Fallback result
+      renderResult(buildFallback(formData));
+    }
+  }
+
+  function buildPrompt(d) {
+    return `צרי ערכה שיווקית אישית לאישה הזו:
+שם: ${d.name}
+עסק: ${d.business}
+לקוחה אידיאלית: ${d.client}
+איך רוצה להיראות ברשת: ${(d.vibes || []).join(', ')}
+האתגרים שלה: ${(d.challenges || []).join(', ')}
+החלום שלה: ${d.dream}
+
+הנחיות:
+- פרומפטים לתמונות תדמית — כתבי באנגלית, מפורטים, מקצועיים, מתאימים לאינסטגרם. כלול: תיאור האישה, רקע, תאורה, אווירה, סגנון צילום.
+- כותרות לאינסטגרם — קצרות, חזקות, בעברית
+- Bio — קצר, ממוקד, מסיים בקריאה לפעולה, עד 150 תווים
+- פוסט ראשון — רעיון מוכן לביצוע`;
+  }
+
+  function buildFallback(d) {
+    const name = d.name || 'חברה יקרה';
+    return {
+      greeting: `${name} היקרה, הנה הערכה שנוצרה במיוחד עבורך 💜`,
+      prompts: [
+        `Professional portrait of an Israeli businesswoman, natural daylight, clean white background, warm smile, business casual outfit, shot with 85mm lens, soft bokeh, editorial style`,
+        `Lifestyle business photo of a woman working from a bright home office, plants in background, laptop open, natural Mediterranean light, authentic and approachable mood, Instagram aesthetic`,
+        `Elegant headshot of a confident woman, outdoor setting with soft greenery, golden hour light, professional yet warm expression, high-end photography style`
+      ],
+      headlines: [
+        `${d.business.split(' ').slice(0, 4).join(' ')} | עוזרת לך להגיע לתוצאות`,
+        `מביאה אותך מ"איפה אני" ל"הנה אני"`,
+        `נשים שמחליטות לשנות — מגיעות אליי`
+      ],
+      bio: `מסייעת ל${d.client?.split(' ').slice(0, 5).join(' ')} | ${d.business.slice(0, 40)} 📍 הדרום | DM לשיחה`,
+      first_post: `"הסיפור שלי" — פוסט היכרות\nספרי מי את, מה הוביל אותך לעסק שלך, ולמה את עושה את מה שאת עושה. סיימי בשאלה שמזמינה תגובות.`
+    };
+  }
+
+  function renderResult(r) {
+    document.getElementById('result-greeting').textContent = r.greeting || `הערכה שלך מוכנה!`;
+
+    const body = document.getElementById('result-body');
+    body.innerHTML = '';
+
+    // Prompts
+    body.innerHTML += createSection('🪄', 'פרומפטים לתמונות תדמית', `
+
+      <div style="background:#fff8e1;border:1px solid #ffd54f;border-radius:12px;padding:16px 18px;margin-bottom:20px">
+        <div style="font-weight:700;font-size:14px;color:#7c5a00;margin-bottom:10px">📖 איך משתמשים בפרומפט? (חובה לקרוא!)</div>
+        <div style="font-size:13.5px;color:#5a3e00;line-height:1.8">
+          <strong>שלב 1 —</strong> גשי ל־<strong>ChatGPT</strong> (chat.openai.com) או <strong>Gemini</strong> (gemini.google.com)<br>
+          <strong>שלב 2 —</strong> <u>העלי תמונה אחת ברורה שלך</u> — פנים מלאות, תאורה טובה, ללא משקפי שמש<br>
+          <strong>שלב 3 —</strong> לחצי על כפתור "📋 העתק פרומפט" למטה<br>
+          <strong>שלב 4 —</strong> הדביקי את הטקסט בשורת הצ'אט (יחד עם התמונה)<br>
+          <strong>שלב 5 —</strong> <u>לפני שתשלחי</u> — הוסיפי בסוף: <span style="background:#fff3cd;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:12px">Generate this as a photorealistic image</span><br>
+          <strong>שלב 6 —</strong> שלחי ✅<br><br>
+          <strong>💡 טיפ חשוב:</strong> אם הכלי מעלה רק תמונה קיימת שלך — זה אומר שהוא במצב עריכה. יש לפתוח שיחה חדשה ולהדביק שם.
+        </div>
+      </div>
+
+      ${r.prompts.map((p, i) => `
+        <div style="background:#f8f5ff;border-radius:10px;padding:14px 16px;margin-bottom:10px;border-right:3px solid #e0177a">
+          <div style="font-size:11px;font-weight:700;color:#e0177a;letter-spacing:1.5px;margin-bottom:6px">פרומפט ${i + 1}</div>
+          <div style="font-size:13px;color:#3B2166;line-height:1.7;font-family:monospace;direction:ltr;text-align:left">${p}</div>
+          <button class="copy-btn" onclick="copyText(this, \`${p.replace(/`/g, '\\`')}\`)">📋 העתק פרומפט</button>
+        </div>
+      `).join('')}
+    `);
+
+    // Headlines
+    body.innerHTML += createSection('📝', 'כותרות לפרופיל האינסטגרם', `
+      <p style="font-size:13px;color:#9080b0;margin-bottom:14px">בחרי את הכותרת שהכי מדברת אלייך:</p>
+      ${r.headlines.map((h, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f8f5ff;border-radius:10px;margin-bottom:8px">
+          <span style="font-size:15px;font-weight:600;color:#3B2166">${h}</span>
+          <button class="copy-btn" onclick="copyText(this, \`${h.replace(/`/g, '\\`')}\`)" style="margin-top:0;flex-shrink:0;margin-right:10px">📋</button>
+        </div>
+      `).join('')}
+    `);
+
+    // Bio
+    body.innerHTML += createSection('💬', 'ה-Bio שלך', `
+      <div style="background:#f8f5ff;border-radius:10px;padding:16px;margin-bottom:12px;font-size:15px;line-height:1.75;color:#1a1020">${r.bio}</div>
+      <button class="copy-btn" onclick="copyText(this, \`${r.bio.replace(/`/g, '\\`')}\`)">📋 העתק Bio</button>
+    `);
+
+    // First post
+    body.innerHTML += createSection('🚀', 'הפוסט הראשון שלך', `
+      <div style="font-size:14.5px;line-height:1.85;color:#1a1020;white-space:pre-line">${r.first_post}</div>
+    `);
+
+    // CTA
+    body.innerHTML += `
+      <div style="background:linear-gradient(135deg,#3B2166,#E0177A);border-radius:16px;padding:24px 20px;text-align:center;margin-bottom:16px">
+        <div style="font-size:24px;margin-bottom:12px">💜</div>
+        <div style="font-family:'Frank Ruhl Libre',serif;color:white;font-size:20px;font-weight:900;margin-bottom:8px">השראה. צמיחה. הצלחה.</div>
+        <div style="color:rgba(255,255,255,0.75);font-size:13.5px;line-height:1.7">הדרומיות מתחברות תמיד כאן לתמוך.<br>חג כשר ושמח מלי 🌸</div>
+      </div>
+
+      <div style="background:white;border-radius:16px;padding:22px 20px;margin-bottom:16px;box-shadow:0 2px 16px rgba(59,33,102,0.07);text-align:center">
+        <div style="font-size:28px;margin-bottom:10px">🗣️</div>
+        <div style="font-family:'Frank Ruhl Libre',serif;font-size:18px;font-weight:900;color:#3B2166;margin-bottom:8px">קיבלת? שתפי את הבנות!</div>
+        <div style="font-size:14px;color:#5a4870;line-height:1.7;margin-bottom:18px">הקהילה שלנו מתחזקת כשאת משתפת —<br>ספרי מה קיבלת ומה הכי דיבר אלייך 💬</div>
+        <a href="https://chat.whatsapp.com/Ku4ZtMzeIpR4ec1XgGTHlT?mode=gi_t" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:white;text-decoration:none;border-radius:12px;padding:14px 24px;font-family:'Heebo',sans-serif;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(37,211,102,0.35)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          שתפי בקבוצת הדרומיות
+        </a>
+      </div>
+    `;
+
+    showScreen('screen-result');
+  }
+
+  function createSection(icon, title, content) {
+    return `
+      <div class="result-section">
+        <div class="result-section-header">
+          <div class="result-icon">${icon}</div>
+          <div class="result-section-title">${title}</div>
+        </div>
+        ${content}
+      </div>
+    `;
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ הועתק!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 ' + (btn.textContent.includes('פרומפט') ? 'העתק פרומפט' : btn.textContent.includes('Bio') ? 'העתק Bio' : 'העתק');
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
